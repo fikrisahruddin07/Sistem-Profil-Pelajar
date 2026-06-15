@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Profil Pelajar</title>
+    <style>
+    body {
+        font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        margin: 0;
+        padding: 60px 20px;
+        background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+        color: #334155;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        box-sizing: border-box;
+    }
+
+    
+    .container {
+        width: 100%;
+        max-width: 480px;
+        background: #ffffff;
+        padding: 35px;
+        border-radius: 12px;
+        box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 
+                    0 8px 10px -6px rgba(0, 0, 0, 0.05);
+        border: 1px solid #edf2f7;
+    }
+
+    
+    h1 {
+        color: #1e293b;
+        font-size: 26px;
+        font-weight: 700;
+        margin-top: 0;
+        margin-bottom: 25px;
+        text-align: center;
+        letter-spacing: -0.5px;
+        position: relative;
+    }
+    
+    h1::after {
+        content: '';
+        display: block;
+        width: 50px;
+        height: 4px;
+        background: #0ea5e9;
+        border-radius: 2px;
+        margin: 8px auto 0 auto;
+    }
+
+    
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    /* Gaya Label Input */
+    label {
+        display: block;
+        margin-bottom: 7px;
+        font-size: 14px;
+        font-weight: 600;
+        color: #475569;
+    }
+
+    /* Komponen Input & Dropdown */
+    input, select {
+        width: 100%;
+        padding: 12px 14px;
+        font-size: 15px;
+        color: #1e293b;
+        background-color: #f8fafc;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        box-sizing: border-box;
+        transition: all 0.2s ease-in-out;
+    }
+
+    /* Kesan Apabila Pengguna Klik/Fokus pada Input */
+    input:focus, select:focus {
+        outline: none;
+        background-color: #ffffff;
+        border-color: #0ea5e9;
+        box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.15);
+    }
+
+    /* Gaya Butang Utama */
+    button {
+        background-color: #0f172a; /* Warna Slate gelap untuk impak premium */
+        color: #ffffff;
+        padding: 13px 20px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        width: 100%;
+        font-size: 15px;
+        font-weight: 600;
+        letter-spacing: 0.3px;
+        transition: background-color 0.2s ease;
+        margin-top: 10px;
+    }
+
+    /* Kesan Apabila Butang Disentuh Tetikus */
+    button:hover {
+        background-color: #1e293b;
+    }
+
+    /* Kesan Apabila Butang Ditekan */
+    button:active {
+        background-color: #0f172a;
+    }
+
+    /* Kotak Paparan Output Maklumat */
+    .output-box {
+        margin-top: 30px;
+        padding: 20px;
+        background-color: #f0fdf4; 
+        border: 1px solid #bbf7d0;
+        border-left: 5px solid #22c55e;
+        border-radius: 8px;
+        display: none;
+        animation: fadeIn 0.4s ease-out;
+    }
+
+    .output-box h3 {
+        margin-top: 0;
+        margin-bottom: 15px;
+        color: #166534;
+        font-size: 16px;
+        font-weight: 700;
+    }
+
+    .output-box p {
+        margin: 10px 0;
+        font-size: 14.5px;
+        color: #14532d;
+        line-height: 1.5;
+    }
+    
+    .output-box strong {
+        color: #166534;
+        display: inline-block;
+        width: 80px;
+    }
+
+    
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Sistem Profil Pelajar</h1>
+    
+    <form id="profileForm">
+        <div class="form-group">
+            <label for="namaPelajar">Nama Pelajar:</label>
+            <input type="text" id="namaPelajar" required>
+        </div>
+
+        <div class="form-group">
+            <label for="programPelajar">Program:</label>
+            <select id="programPelajar" required>
+                <option value="">-- Pilih Program --</option>
+                <option value="Multimedia">Multimedia</option>
+                <option value="Rangkaian">Rangkaian</option>
+                <option value="CADD">CADD</option>
+                <option value="Perisian">Perisian</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="emelPelajar">E-mel:</label>
+            <input type="email" id="emelPelajar" required>
+        </div>
+
+        <button type="button" id="btnPapar" onclick="paparMaklumatPelajar()">Papar Maklumat</button>
+    </form>
+
+    <div id="outputBox" class="output-box">
+        <h3>Maklumat Pelajar Diinput:</h3>
+        <p><strong>Nama: </strong><span id="resNama"></span></p>
+        <p><strong>Program: </strong><span id="resProgram"></span></p>
+        <p><strong>E-mel: </strong><span id="resEmel"></span></p>
+    </div>
+</div>
+
+<script>
+    // b.5: Gunakan JavaScript untuk memaparkan maklumat pelajar
+    function paparMaklumatPelajar() {
+        const nama = document.getElementById('namaPelajar').value;
+        const program = document.getElementById('programPelajar').value;
+        const emel = document.getElementById('emelPelajar').value;
+
+        // Validasi ringkas bagi memastikan semua medan diisi sebelum dipaparkan
+        if(nama === "" || program === "" || emel === "") {
+            alert("Sila lengkapkan semua maklumat borang terlebih dahulu.");
+            return;
+        }
+
+        // Memasukkan nilai ke dalam komponen paparan
+        document.getElementById('resNama').innerText = nama;
+        document.getElementById('resProgram').innerText = program;
+        document.getElementById('resEmel').innerText = emel;
+
+        // Paparkan kotak output maklumat
+        document.getElementById('outputBox').style.display = 'block';
+    }
+</script>
+
+</body>
+</html>
